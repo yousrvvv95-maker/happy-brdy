@@ -1,0 +1,1233 @@
+احفظي الكود باسم `index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YAHYA | Special Birthday 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background:
+    radial-gradient(ellipse at 50% 0%, #164b9b 0%, transparent 55%),
+    linear-gradient(145deg, #020817, #071d43, #03102b);
+
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(2px 2px at 20% 20%, white, transparent),
+    radial-gradient(2px 2px at 70% 40%, #b9ddff, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 10%, #a7d4ff, transparent);
+    background-size: 180px 180px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .3;}
+    to {opacity: 1;}
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 18px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 58px);
+    background: linear-gradient(120deg,#fff,#9bcaff,#fff,#72b5ff);
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    animation: shine 4s infinite linear;
+}
+
+@keyframes shine {
+    to {background-position: 200% center;}
+}
+
+.subtitle {
+    color: #c3dcff;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.line {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg,transparent,white,transparent);
+    margin: 25px auto;
+}
+
+.section {
+    margin: 35px auto;
+    padding: 30px 20px;
+    background: linear-gradient(145deg,#174b91aa,#071d3dcc);
+    border: 1px solid #9acbff66;
+    border-radius: 24px;
+    box-shadow: 0 0 25px #247fff25,inset 0 0 20px #9bcaff10;
+    backdrop-filter: blur(15px);
+}
+
+.section h2 {
+    color: #e5f1ff;
+    font-family: 'Playfair Display',serif;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.section p {
+    color: #d1e5ff;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+button {
+    border: 1px solid #e4f2ff;
+    background: linear-gradient(135deg,#f4f9ff,#9bcaff,#4b8edc);
+    color: #061a3d;
+    font-weight: 800;
+    font-family: 'Poppins',sans-serif;
+    padding: 13px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px 5px;
+    box-shadow: 0 0 18px #65aeff55;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 30px #a9d7ff;
+}
+
+.hidden {
+    display: none !important;
+}
+
+input,textarea {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: #061a38;
+    color: white;
+    border: 1px solid #91c5ff;
+    border-radius: 15px;
+    font-family: 'Poppins',sans-serif;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+input::placeholder,textarea::placeholder {
+    color: #9cbde4;
+}
+
+.status,.result {
+    color: #b8d9ff;
+    font-size: 13px;
+    margin: 15px;
+}
+
+/* LOCK SCREEN */
+
+#lockScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle,#174b91,#020817 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lockBox {
+    max-width: 520px;
+    width: 100%;
+    padding: 40px 20px;
+    border: 1px solid #b9dcff;
+    border-radius: 25px;
+    background: #0b2855dd;
+    box-shadow: 0 0 40px #5baaff66;
+}
+
+.lockBox h2 {
+    font-family: 'Playfair Display',serif;
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.time {
+    background: linear-gradient(145deg,#eaf5ff,#78b5ef);
+    color: #061a3d;
+    padding: 15px 10px;
+    border-radius: 12px;
+    min-width: 65px;
+}
+
+.time strong {
+    display: block;
+    font-size: 23px;
+}
+
+.time small {
+    font-size: 10px;
+}
+
+/* CAKE */
+
+.cake-area {
+    height: 260px;
+    width: 300px;
+    position: relative;
+    margin: 35px auto 10px;
+}
+
+.plate {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 270px;
+    height: 20px;
+    background: linear-gradient(white,#779dca);
+    border-radius: 50%;
+    box-shadow: 0 0 25px #9acbff;
+}
+
+.cake {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 105px;
+    border-radius: 15px 15px 25px 25px;
+    background: linear-gradient(135deg,#fff,#a7c9ed,#426eaa);
+    box-shadow: 0 0 25px #7bb9ff66;
+}
+
+.cake::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    width: 100%;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(white,#a8d3ff);
+}
+
+.cake::after {
+    content: "";
+    position: absolute;
+    top: 48px;
+    width: 100%;
+    height: 8px;
+    background: #24528b;
+}
+
+.candles {
+    position: absolute;
+    z-index: 3;
+    bottom: 130px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 24px;
+}
+
+.candle {
+    height: 65px;
+    width: 12px;
+    position: relative;
+    cursor: pointer;
+    background: repeating-linear-gradient(45deg,white,white 6px,#478bd6 6px,#478bd6 12px);
+    border-radius: 4px;
+}
+
+.flame {
+    position: absolute;
+    width: 15px;
+    height: 24px;
+    left: -1px;
+    top: -24px;
+    background: radial-gradient(circle,white,#ffe59a,#ff9e30);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 10px orange);
+    display: none;
+    animation: flicker .3s infinite alternate;
+}
+
+.candle.lit .flame {
+    display: block;
+}
+
+@keyframes flicker {
+    from {transform: rotate(-8deg) scale(1);}
+    to {transform: rotate(8deg) scale(1.15);}
+}
+
+/* QUESTIONS */
+
+.choice {
+    display: inline-block;
+    padding: 12px 17px;
+    margin: 8px;
+    border: 1px solid #8bbfff;
+    border-radius: 15px;
+    background: #12366a;
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.choice:hover:not(.locked) {
+    background: #357dcb;
+    transform: scale(1.04);
+}
+
+.choice.selected {
+    opacity: 1 !important;
+    background: linear-gradient(135deg,#fff,#8fcaff);
+    color: #061a3d;
+    box-shadow: 0 0 25px #b8dcff;
+}
+
+.choice.locked {
+    pointer-events: none;
+    opacity: .4;
+}
+
+/* GIFTS */
+
+.gifts {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.gift {
+    font-size: 55px;
+    background: #12366a;
+    border: 1px solid #a8d4ff;
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+.gift:hover {
+    transform: translateY(-10px) rotate(5deg);
+    box-shadow: 0 0 25px #7bbaff;
+}
+
+.gift:disabled {
+    cursor: default;
+}
+
+.message-card {
+    margin-top: 25px;
+    padding: 28px 20px;
+    border: 1px solid #c5e2ff;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#153e79,#061a3b);
+    box-shadow: 0 0 30px #5aaaff55;
+    animation: appear 1.2s ease;
+}
+
+.message-card p {
+    line-height: 2.1;
+    margin-bottom: 14px;
+}
+
+.message-card h2 {
+    margin: 20px 0;
+    font-size: 27px;
+}
+
+@keyframes appear {
+    from {opacity: 0;transform: translateY(20px);}
+    to {opacity: 1;transform: translateY(0);}
+}
+
+.footer {
+    margin-top: 55px;
+    padding: 25px 0;
+    color: #d8eaff;
+    font-family: 'Great Vibes',cursive;
+    font-size: 27px;
+    text-shadow: 0 0 15px #8bc6ff;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+
+<div id="lockScreen">
+
+    <div class="lockBox">
+
+        <h2>🔒 A Special Surprise</h2>
+
+        <p>
+            Hey YAHYA! 😂
+            <br><br>
+            This surprise isn't ready yet.
+            Something special is waiting for you!
+        </p>
+
+        <div class="countdown">
+
+            <div class="time">
+                <strong id="days">00</strong>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time">
+                <strong id="hours">00</strong>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time">
+                <strong id="minutes">00</strong>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time">
+                <strong id="seconds">00</strong>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <p>✨ Unlocking on December 17 ✨</p>
+
+        <br>
+
+        <p>𝓒𝓻𝓮𝓪𝓽𝓮𝓭 𝓫𝔂 𝓨𝓸𝓾𝓼𝓻𝓪 ✦</p>
+
+    </div>
+
+</div>
+
+<div class="stars"></div>
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+<h1>Happy Birthday, YAHYA! 💙</h1>
+
+<p class="subtitle">
+A little surprise made especially for you.
+</p>
+
+<div class="line"></div>
+
+<!-- CAKE -->
+
+<div id="cakeSection" class="section">
+
+<h2>🎂 Make A Wish!</h2>
+
+<p>First, light up your birthday candles!</p>
+
+<div class="cake-area">
+
+<div class="candles">
+
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+
+</div>
+
+<div class="cake"></div>
+<div class="plate"></div>
+
+</div>
+
+<p class="status" id="cakeStatus">
+Click the candles to light them! ✨
+</p>
+
+<button onclick="lightAll()">Light all candles 🕯️</button>
+
+<p class="status">Now close your eyes and make a wish!</p>
+
+<button onclick="enableMic()">🎤 Enable microphone</button>
+<button onclick="blowOut()">Blow out candles 💨</button>
+
+</div>
+
+<!-- SURPRISE CONTENT -->
+
+<div id="surprise" class="hidden">
+
+<div class="section">
+
+<h2>🎉 SURPRISE!!!</h2>
+
+<p>
+CONGRATULATIONS, YAHYA! 😂
+<br><br>
+You've successfully unlocked another year!
+<br><br>
+Don't worry about getting older...
+At least you're still younger than your future problems.
+<br><br>
+Another year of jokes, memories and questionable decisions!
+</p>
+
+</div>
+
+<!-- QUESTIONS -->
+
+<div class="section">
+
+<h2>😂 Birthday Challenge</h2>
+
+<p>Let's see how well you know yourself!</p>
+
+<br>
+
+<p><b>1. Are you officially getting old?</b></p>
+
+<div class="choice" onclick="answer('old1')">YES 😭</div>
+<div class="choice" onclick="answer('old2')">NO, NEVER 😂</div>
+
+<p id="answer1" class="result"></p>
+
+<br>
+
+<p><b>2. What's your biggest talent?</b></p>
+
+<div class="choice" onclick="answer('talent1')">Sleeping 😴</div>
+<div class="choice" onclick="answer('talent2')">Annoying people 😂</div>
+<div class="choice" onclick="answer('talent3')">Doing absolutely nothing</div>
+
+<p id="answer2" class="result"></p>
+
+<br>
+
+<p><b>3. What do you want most this year?</b></p>
+
+<div class="choice" onclick="answer('dream1')">Money 💰</div>
+<div class="choice" onclick="answer('dream2')">Success 🏆</div>
+<div class="choice" onclick="answer('dream3')">A peaceful life 😌</div>
+
+<p id="answer3" class="result"></p>
+
+</div>
+
+<!-- WISH -->
+
+<div class="section">
+
+<h2>⭐ Your Birthday Wish</h2>
+
+<p>What do you really want to achieve this year?</p>
+
+<textarea id="wish" placeholder="This year, I want to..."></textarea>
+
+<button onclick="saveWish()">Save My Wish ✨</button>
+
+<p id="wishResult" class="result"></p>
+
+</div>
+
+<!-- GIFTS -->
+
+<div class="section">
+
+<h2>🎁 Choose Your Mystery Gift</h2>
+
+<p>Three boxes. One click. Let's see your luck!</p>
+
+<div class="gifts">
+
+<button class="gift" onclick="openGift(0)">🎁</button>
+<button class="gift" onclick="openGift(1)">🎁</button>
+<button class="gift" onclick="openGift(2)">🎁</button>
+
+</div>
+
+<p id="giftResult" class="result"></p>
+
+</div>
+
+<!-- MESSAGE TO YOUSRA -->
+
+<div class="section">
+
+<h2>💌 A Message for Yousra</h2>
+
+<p>
+Well... you didn't think you could leave
+without writing something, did you? 😂
+</p>
+
+<textarea id="reply" placeholder="Write your message here..."></textarea>
+
+<button onclick="sendMessage()">Send My Message 💙</button>
+
+<p id="replyResult" class="result"></p>
+
+</div>
+
+<!-- RATING -->
+
+<div class="section">
+
+<h2>⭐ Rate This Surprise</h2>
+
+<p>Be honest... how much did you like it?</p>
+
+<div class="gifts">
+
+<div class="choice" onclick="rate(1)">1 ⭐</div>
+<div class="choice" onclick="rate(2)">2 ⭐</div>
+<div class="choice" onclick="rate(3)">3 ⭐</div>
+<div class="choice" onclick="rate(4)">4 ⭐</div>
+<div class="choice" onclick="rate(5)">5 ⭐</div>
+
+</div>
+
+<p id="ratingResult" class="result"></p>
+
+</div>
+
+<!-- FINAL BIRTHDAY MESSAGE -->
+
+<div class="section">
+
+<h2>💌 One Last Surprise...</h2>
+
+<p>
+You've completed your birthday challenges.
+But there's one more thing waiting for you.
+</p>
+
+<button onclick="showBirthdayMessage()">
+🎁 Open Your Birthday Message
+</button>
+
+<div id="birthdayMessage" class="hidden message-card">
+
+<p>
+Your birthday cake might be virtual,<br>
+your gift might be digital,<br>
+and yes... you're officially one year older! 😭😂
+</p>
+
+<h2>BUT WAIT! 🎁</h2>
+
+<p>
+You deserve more than just ordinary birthday wishes.
+</p>
+
+<p>
+So here's something special: an exclusive digital gift,
+created especially for you, something unique that you won't
+find anywhere else!
+</p>
+
+<p>
+No wrapping paper, no delivery, just a little surprise
+made with a special touch, dedicated entirely to you. 💙
+</p>
+
+<h2>Happy Birthday once again, YAHYA!!</h2>
+
+<p>
+May this new chapter bring you unexpected happiness,
+beautiful memories, exciting opportunities and countless
+reasons to smile.
+</p>
+
+<p>
+I hope you achieve everything you've been dreaming of,
+discover new adventures, and never lose the joy of being yourself.
+</p>
+
+<p>
+Keep laughing, keep dreaming, and make every moment count.
+</p>
+
+<p>
+Here's to another year of adventures, surprises and
+unforgettable memories!
+</p>
+
+<h2>Your gift is one of a kind, just like you.</h2>
+
+<h2>The best is yet to come! 💙✨</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+𝓒𝓻𝓮𝓪𝓽𝓮𝓭 𝓫𝔂 𝓨𝓸𝓾𝓼𝓻𝓪 ✦
+</div>
+
+</div>
+
+<script>
+
+/* COUNTDOWN */
+
+const unlockDate =
+new Date("2026-12-17T00:00:00+01:00").getTime();
+
+function updateCountdown() {
+
+    const now = Date.now();
+    const distance = unlockDate - now;
+
+    if (distance <= 0) {
+
+        document.getElementById("lockScreen").style.display = "none";
+
+        clearInterval(countdownTimer);
+
+        return;
+    }
+
+    document.getElementById("days").textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").textContent =
+    Math.floor((distance / 1000) % 60);
+
+}
+
+updateCountdown();
+
+const countdownTimer = setInterval(updateCountdown,1000);
+
+
+/* CAKE */
+
+const candles = document.querySelectorAll('.candle');
+
+candles.forEach(candle => {
+
+    candle.addEventListener('click', () => {
+
+        candle.classList.toggle('lit');
+
+        updateCakeStatus();
+
+    });
+
+});
+
+function updateCakeStatus() {
+
+    const lit = document.querySelectorAll('.candle.lit').length;
+
+    document.getElementById('cakeStatus').textContent =
+    lit === 5
+    ? "All candles are shining! Make a wish! ✨"
+    : lit + " / 5 candles are lit!";
+
+}
+
+function lightAll() {
+
+    candles.forEach(c => c.classList.add('lit'));
+
+    updateCakeStatus();
+
+}
+
+function blowOut() {
+
+    const lit = document.querySelectorAll('.candle.lit').length;
+
+    if (lit === 0) {
+
+        document.getElementById('cakeStatus').textContent =
+        "You haven't lit any candles yet! 😂";
+
+        return;
+
+    }
+
+    candles.forEach(c => c.classList.remove('lit'));
+
+    document.getElementById('cakeStatus').textContent =
+    "Wish accepted! Happy Birthday! 🎉";
+
+    setTimeout(() => {
+
+        document.getElementById('cakeSection').classList.add('hidden');
+
+        document.getElementById('surprise').classList.remove('hidden');
+
+        celebrate();
+
+        window.scrollTo({top:0,behavior:'smooth'});
+
+    },1200);
+
+}
+
+
+/* MICROPHONE */
+
+let micStream = null;
+let audioContext = null;
+let analyser = null;
+let listening = false;
+
+async function enableMic() {
+
+    try {
+
+        micStream = await navigator.mediaDevices.getUserMedia({
+            audio:true
+        });
+
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        analyser = audioContext.createAnalyser();
+
+        analyser.fftSize = 256;
+
+        const source = audioContext.createMediaStreamSource(micStream);
+
+        source.connect(analyser);
+
+        listening = true;
+
+        document.getElementById('cakeStatus').textContent =
+        "Microphone ready! Blow gently! 💨";
+
+        const data = new Uint8Array(analyser.fftSize);
+
+        function detect() {
+
+            if (!listening) return;
+
+            analyser.getByteTimeDomainData(data);
+
+            let sum = 0;
+
+            for (let i=0;i<data.length;i++) {
+
+                let value = (data[i]-128)/128;
+
+                sum += value*value;
+
+            }
+
+            let volume = Math.sqrt(sum/data.length);
+
+            if (volume > 0.13) {
+
+                listening = false;
+
+                micStream.getTracks().forEach(track=>track.stop());
+
+                blowOut();
+
+                return;
+
+            }
+
+            requestAnimationFrame(detect);
+
+        }
+
+        detect();
+
+    } catch(error) {
+
+        document.getElementById('cakeStatus').textContent =
+        "Microphone unavailable. Use the button instead!";
+
+    }
+
+}
+
+
+/* INDEPENDENT QUESTIONS */
+
+const answeredQuestions = {
+    old:false,
+    talent:false,
+    dream:false
+};
+
+const messages = {
+
+    old1:"HAHA! At least you're honest! 😭",
+    old2:"Denial is the first stage of getting old 😂",
+
+    talent1:"Professional sleeper detected! 😴",
+    talent2:"We already knew that! 😂",
+    talent3:"An expert in absolutely nothing! 🏆",
+
+    dream1:"A very realistic dream! 💰",
+    dream2:"That's the spirit! Go get it! ⭐",
+    dream3:"Honestly, the best answer! 💙"
+
+};
+
+function answer(choice) {
+
+    let group;
+    let target;
+
+    if(choice.startsWith("old")) {
+
+        group="old";
+        target="answer1";
+
+    } else if(choice.startsWith("talent")) {
+
+        group="talent";
+        target="answer2";
+
+    } else {
+
+        group="dream";
+        target="answer3";
+
+    }
+
+    if(answeredQuestions[group]) return;
+
+    answeredQuestions[group]=true;
+
+    document.querySelectorAll('.choice').forEach(button=>{
+
+        const action=button.getAttribute('onclick');
+
+        if(!action || !action.startsWith("answer(")) return;
+
+        if(!action.includes("'" + group)) return;
+
+        button.classList.add('locked');
+
+        if(action.includes("'" + choice + "'")) {
+
+            button.classList.remove('locked');
+
+            button.classList.add('selected');
+
+        }
+
+    });
+
+    document.getElementById(target).textContent=messages[choice];
+
+}
+
+
+/* WISH */
+
+function saveWish() {
+
+    const wish=document.getElementById('wish').value.trim();
+
+    if(!wish) {
+
+        document.getElementById('wishResult').textContent=
+        "You need to write a wish first! 😂";
+
+        return;
+
+    }
+
+    document.getElementById('wishResult').textContent=
+    "Your wish is saved in this page! ✨ Never stop dreaming!";
+
+}
+
+
+/* GIFTS */
+
+const giftMessages=[
+
+    "🎉 Surprise! Your gift is unlimited happiness!",
+
+    "😂 Surprise! You won absolutely nothing... just kidding!",
+
+    "🏆 Congratulations! You unlocked the title: Birthday Legend!"
+
+];
+
+let openedGifts=[];
+
+function openGift(number) {
+
+    if(openedGifts.includes(number)) return;
+
+    openedGifts.push(number);
+
+    const boxes=document.querySelectorAll('.gift');
+
+    boxes[number].textContent="🎊";
+
+    boxes[number].disabled=true;
+
+    document.getElementById('giftResult').textContent=
+    giftMessages[number];
+
+}
+
+
+/* MESSAGE TO YOUSRA */
+
+function sendMessage() {
+
+    const message=document.getElementById('reply').value.trim();
+
+    if(!message) {
+
+        document.getElementById('replyResult').textContent=
+        "Come on! Write something first! 😂";
+
+        return;
+
+    }
+
+    const text="Message from YAHYA:\n\n"+message;
+
+    document.getElementById('replyResult').textContent=
+    "Your message is ready! Choose how to send it.";
+
+    const old=document.getElementById('shareButtons');
+
+    if(old) old.remove();
+
+    const area=document.createElement('div');
+
+    area.id='shareButtons';
+
+    const copy=document.createElement('button');
+
+    copy.textContent="Copy Message 📋";
+
+    copy.onclick=async()=>{
+
+        try {
+
+            await navigator.clipboard.writeText(text);
+
+            document.getElementById('replyResult').textContent=
+            "Copied! Now send it to Yousra! 💙";
+
+        } catch(e) {
+
+            document.getElementById('replyResult').textContent=
+            "Please copy your message manually.";
+
+        }
+
+    };
+
+    const whatsapp=document.createElement('button');
+
+    whatsapp.textContent="Share on WhatsApp 💬";
+
+    whatsapp.onclick=()=>{
+
+        window.open(
+            "https://wa.me/?text="+encodeURIComponent(text),
+            "_blank"
+        );
+
+    };
+
+    area.appendChild(copy);
+
+    area.appendChild(whatsapp);
+
+    document.getElementById('replyResult').after(area);
+
+}
+
+
+/* RATING */
+
+function rate(number) {
+
+    const messages={
+
+        1:"Only 1? That's brutal! 😭",
+        2:"We'll do better next year! 😂",
+        3:"Not bad! Thank you! 💙",
+        4:"Almost perfect! ⭐",
+        5:"WE DID IT! BEST BIRTHDAY EVER! 🎉"
+
+    };
+
+    document.getElementById('ratingResult').textContent=
+    messages[number];
+
+}
+
+
+/* BIRTHDAY MESSAGE */
+
+function showBirthdayMessage() {
+
+    const message=document.getElementById('birthdayMessage');
+
+    if(!message.classList.contains('hidden')) return;
+
+    message.classList.remove('hidden');
+
+    celebrate();
+
+    message.scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+    });
+
+}
+
+
+/* CONFETTI */
+
+function celebrate() {
+
+    const canvas=document.getElementById('confetti');
+
+    const ctx=canvas.getContext('2d');
+
+    canvas.width=window.innerWidth;
+
+    canvas.height=window.innerHeight;
+
+    const particles=[];
+
+    for(let i=0;i<150;i++) {
+
+        particles.push({
+
+            x:Math.random()*canvas.width,
+
+            y:-Math.random()*canvas.height,
+
+            size:Math.random()*7+2,
+
+            speed:Math.random()*4+2,
+
+            color:Math.random()>.5?'#eaf5ff':'#66aaff'
+
+        });
+
+    }
+
+    let frame=0;
+
+    function animate() {
+
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        particles.forEach(p=>{
+
+            p.y+=p.speed;
+
+            ctx.fillStyle=p.color;
+
+            ctx.fillRect(p.x,p.y,p.size,p.size);
+
+        });
+
+        frame++;
+
+        if(frame<180) {
+
+            requestAnimationFrame(animate);
+
+        } else {
+
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        }
+
+    }
+
+    animate();
+
+}
+
+window.addEventListener('resize',()=>{
+
+    const canvas=document.getElementById('confetti');
+
+    canvas.width=window.innerWidth;
+
+    canvas.height=window.innerHeight;
+
+});
+
+</script>
+
+</body>
+</html>
+```
